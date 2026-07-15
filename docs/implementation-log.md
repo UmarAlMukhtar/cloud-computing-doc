@@ -22,6 +22,8 @@ For every step:
 
 ## Current next step: Step 1A — network, approval, and capacity gate
 
+Follow the [detailed Step 1A checklist](step-1a-network-approval-capacity.md). It is inspection and approval work only: do not reinstall a PC, change its switch configuration, or install OpenStack during this step.
+
 Collect the following before changing any machine:
 
 1. Check whether each cloud-node PC can be upgraded from 8 GB to at least 16 GB RAM; reserve 16–32 GB for the controller/network node.
