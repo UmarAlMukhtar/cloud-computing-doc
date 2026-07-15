@@ -17,6 +17,7 @@ See [the implementation log](docs/implementation-log.md) for the current step an
 - [Proposed architecture](docs/proposed-architecture.md)
 - [Asset inventory and approval checklist](docs/asset-inventory.md)
 - [Hardware assessment and deployment gate](docs/hardware-assessment.md)
+- [Step 1A detailed checklist](docs/step-1a-network-approval-capacity.md)
 - [Implementation log and next steps](docs/implementation-log.md)
 
 ## Guardrails
