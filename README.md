@@ -8,7 +8,7 @@ Students will use a real private cloud to create virtual machines, manage projec
 
 ## Current status
 
-The first hardware inventory is complete for four candidate PCs. They are suitable for a tightly constrained OpenStack pilot only after the network design is confirmed; memory upgrades are strongly recommended before a student-facing multi-node deployment.
+The first hardware inventory is complete for four candidate PCs. Step 1A is partially complete: a 16 GB RAM upgrade is feasible for every system, reinstallation is permitted, and a UPS is available. The remaining deployment gate is a verified second wired network path per node, together with switch, backup, and student-demand details.
 
 See [the implementation log](docs/implementation-log.md) for the current step and [the asset-inventory form](docs/asset-inventory.md) for the information to collect.
 

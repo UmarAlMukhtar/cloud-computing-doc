@@ -4,6 +4,14 @@
 
 Decide whether the four candidate PCs can safely become a small, multi-node OpenStack teaching lab. This step is **inspection, planning, and approval only**. Do not wipe a PC, change a switch configuration, or install software yet.
 
+## Current findings — 2026-07-15
+
+- Systems 1–4 each have one Samsung 8 GB DDR4-3200, 1.2 V desktop UDIMM in `DIMM1`; `DIMM2` is empty.
+- Each system has one Realtek RTL8111/8168/8411 Gigabit Ethernet controller on `enp1s0`.
+- The link speed is not yet recorded because `ethtool` is not installed.
+- BIOS/reinstallation permission is reported available, and a UPS is present. Record the approving person and the UPS capacity before marking those items complete.
+- Step 1A remains **PARTIAL** until a second wired network path, switch/network approval, backup plan, and teaching-demand figures are recorded.
+
 ## People and outputs
 
 | Owner | Work | Output |
@@ -43,6 +51,10 @@ If the command output is incomplete, consult the PC or motherboard model's offic
 - Systems 2–4 can each reach **at least 16 GB RAM** for compute roles.
 
 If this is not achievable, stop the multi-node plan and use the fallback described below. Four PCs with only 8 GB each should not be presented as a reliable concurrent student cloud.
+
+### Recommended purchase decision
+
+Buy one compatible 8 GB DDR4-3200, 1.2 V desktop UDIMM for every system and install it in `DIMM2`; this produces the minimum 16 GB/node configuration. The existing module is Samsung `M378A1G44CB0-CWE`, so a matching module is preferred. Verify physical slot count and the manufacturer's memory compatibility list before purchasing, because the SMBIOS slot count is inconsistent.
 
 ## 2. Inspect the physical network and switch
 
@@ -89,6 +101,14 @@ Kolla-Ansible's quick-start requires two network interfaces per host: one for ma
 | Provider / external | Instance external connectivity and floating-IP exercises | Second onboard or approved USB Gigabit Ethernet adapter |
 
 This is the clearest design for a teaching lab. Record the name of the second interface after it is installed, but do not install or configure it until approval is given.
+
+### How to obtain the second interface
+
+1. Ask an authorised technician to confirm whether each desktop has a free PCIe x1 or larger expansion slot.
+2. If available, request one PCIe Gigabit Ethernet adapter per node. This is the preferred solution.
+3. If no slot is available, request one USB 3.x Gigabit Ethernet adapter per node. Test one adapter under the current Linux installation before buying four; do not use USB 2.0 adapters.
+4. Connect the existing `enp1s0` interface to the management network and reserve the new interface for provider/external traffic after Step 2 approves the IP and VLAN plan.
+5. If the department proposes VLANs instead, obtain written validation from the network team before treating it as a replacement for a separate physical interface.
 
 ### Alternative design: approved VLAN/trunk approach
 
